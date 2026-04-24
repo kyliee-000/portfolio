@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyle Ayson | HCI Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f6f8ff;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            color: #0f172a;
+        }
+
+        .brand span {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            font-size: 0.95rem;
+            color: #4b5563;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: #2563eb;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero-copy {
+            max-width: 680px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+            color: #2563eb;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .hero-title {
+            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            line-height: 0.95;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title em {
+            color: #2563eb;
+            font-style: normal;
+        }
+
+        .hero-text {
+            font-size: 1.05rem;
+            color: #475569;
+            max-width: 620px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.95rem 1.6rem;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .button-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .button-outline {
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            background: white;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .hero-stats {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 1.4rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #2563eb;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            line-height: 1.1;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .section-title em {
+            color: #2563eb;
+            font-style: normal;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .about-copy p {
+            margin-bottom: 1.2rem;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        .about-copy .lead {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .about-cards {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .about-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 1.4rem;
+        }
+
+        .about-card strong {
+            display: block;
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 0.35rem;
+        }
+
+        .about-card span {
+            color: #475569;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .skill-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill-item {
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .skill-item strong {
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+
+        .skill-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            background: #2563eb;
+            height: 100%;
+            border-radius: 999px;
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .hobby-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-size: 0.98rem;
+            color: #0f172a;
+        }
+
+        .hobby-icon {
+            width: 2.4rem;
+            height: 2.4rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 1rem;
+        }
+
+        .education-grid,
+        .projects-grid,
+        .contact-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .education-card,
+        .project-card,
+        .contact-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.4rem;
+            padding: 1.6rem;
+        }
+
+        .education-card .edu-title,
+        .project-card .project-title,
+        .contact-card .contact-label {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.45rem;
+        }
+
+        .education-card .edu-subtitle,
+        .project-card .project-desc,
+        .contact-card .contact-value {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .project-badge {
+            background: #eef2ff;
+            color: #1e3a8a;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .project-index {
+            font-size: 1.2rem;
+            color: #2563eb;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .quote-block {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.4rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            margin: 2rem 0;
+        }
+
+        .quote-text {
+            font-size: 1.05rem;
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .quote-author {
+            margin-top: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: right;
+        }
+
+        .contact-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .contact-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .contact-value {
+            font-size: 0.95rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            margin-top: 1rem;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 1.5rem 1rem 3rem;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <a class="brand" href="#home">Kyle<span>Ayson</span></a>
+        <nav class="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-copy">
+            <div class="eyebrow">HCI Student · UI/UX Learner</div>
+            <h1 class="hero-title">I design with <em>people</em> in mind</h1>
+            <p class="hero-text">I'm Kyle Ayson, an HCI and IT student from the Philippines. I build digital experiences that feel clear, accessible, and easy to use — where every interface helps people move through their day with confidence.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#projects">View My Work</a>
+                <a class="button button-outline" href="#contact">Let's Talk</a>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-number">3+</div>
+                <div class="stat-label">Projects Done</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2nd</div>
+                <div class="stat-label">Semester · HCI Focus</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">🇵🇭</div>
+                <div class="stat-label">Philippines</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-heading">
+            <span class="section-label">About</span>
+            <h2 class="section-title">I design with <em>people</em> in mind</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-copy">
+                <p class="lead">I create digital experiences that are intentional, accessible, and genuinely human.</p>
+                <p>As an HCI student, I focus on reducing friction between people and technology by designing interfaces that feel familiar, useful, and easy to understand.</p>
+                <p>My work combines research, evaluation, and interaction design to support everyday users across tasks and touchpoints.</p>
+            </div>
+            <div class="about-cards">
+                <div class="about-card">
+                    <strong>Usability Evaluation</strong>
+                    <span>Identifying interaction issues and improving flows with heuristic insights.</span>
+                </div>
+                <div class="about-card">
+                    <strong>UI Prototyping</strong>
+                    <span>Building clean layout systems and visual hierarchies for better readability.</span>
+                </div>
+                <div class="about-card">
+                    <strong>User Research</strong>
+                    <span>Gathering feedback and applying iterative changes from real user testing.</span>
+                </div>
+                <div class="about-card skill-list">
+                    <div class="skill-item">
+                        <strong>Interaction Design</strong>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <strong>Information Architecture</strong>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <strong>Visual Strategy</strong>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 77%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <span class="section-label">Hobbies</span>
+            <h2 class="section-title">What I do for <em>fun</em></h2>
+        </div>
+        <div class="hobbies-grid">
+            <div class="hobby-card"><span class="hobby-icon">🎬</span>Watching Movies</div>
+            <div class="hobby-card"><span class="hobby-icon">🎮</span>Playing Games</div>
+            <div class="hobby-card"><span class="hobby-icon">🍳</span>Cooking</div>
+            <div class="hobby-card"><span class="hobby-icon">😴</span>Sleeping</div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-heading">
+            <span class="section-label">Education</span>
+            <h2 class="section-title">Where I <em>studied</em></h2>
+        </div>
+        <div class="education-grid">
+            <div class="education-card">
+                <div class="edu-title">Junior High School</div>
+                <div class="edu-subtitle">Manaoag National High School</div>
+                <div class="edu-subtitle">Graduated 2023 · Pangasinan, Philippines</div>
+            </div>
+            <div class="education-card">
+                <div class="edu-title">Senior High School</div>
+                <div class="edu-subtitle">Manaoag National High School</div>
+                <div class="edu-subtitle">Graduated 2025 · Pangasinan, Philippines</div>
+            </div>
+            <div class="education-card">
+                <div class="edu-title">BS Information Technology</div>
+                <div class="edu-subtitle">College of IT, Binalonan</div>
+                <div class="edu-subtitle">2026 – Present · HCI Specialization</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-heading">
+            <span class="section-label">Projects</span>
+            <h2 class="section-title">Things I've <em>built</em></h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-index">01</div>
+                <div class="project-title">Interface Evaluation</div>
+                <div class="project-desc">Conducted a heuristic evaluation of an existing application, identifying usability issues and proposing design improvements based on Nielsen's 10 principles.</div>
+                <div class="project-meta">
+                    <span class="project-badge">Heuristics</span>
+                    <span class="project-badge">UX Audit</span>
+                    <span class="project-badge">Analysis</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-index">02</div>
+                <div class="project-title">Prototype Design</div>
+                <div class="project-desc">Designed a login page and dashboard UI with focus on visual hierarchy, layout clarity, and intuitive navigation flow for everyday users.</div>
+                <div class="project-meta">
+                    <span class="project-badge">UI Design</span>
+                    <span class="project-badge">Wireframing</span>
+                    <span class="project-badge">Layout</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-index">03</div>
+                <div class="project-title">User Testing</div>
+                <div class="project-desc">Facilitated user testing sessions, gathered structured feedback, analyzed pain points, and applied iterative improvements to the design.</div>
+                <div class="project-meta">
+                    <span class="project-badge">Testing</span>
+                    <span class="project-badge">Feedback</span>
+                    <span class="project-badge">Iteration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <span class="section-label">Reflection</span>
+            <h2 class="section-title">What I've <em>learned</em></h2>
+        </div>
+        <div class="quote-block">
+            <p class="quote-text">“Design should always center on the user. Simplicity is not the absence of complexity — it is the mastery of it. Every interaction is a chance to reduce friction and create clarity.”</p>
+            <p class="quote-author">— Kyle Ayson, 2026</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-heading">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">Let's <em>connect</em></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">kyleayson0708@gmail.com</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-label">Phone</div>
+                <div class="contact-value">0994 923 9315</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Philippines 🇵🇭</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-label">Program</div>
+                <div class="contact-value">BS Information Technology · HCI</div>
+            </div>
+        </div>
+        <div class="footer">
+            © 2026 Ayson, Kyle Chaeser C. — HCI Portfolio
+            <div><a class="back-link" href="#home">Back to top ↑</a></div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
